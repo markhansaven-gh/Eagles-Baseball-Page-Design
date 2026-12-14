@@ -1,0 +1,200 @@
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("fonts/barlow-condensed-800-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+:root {
+    --green: #10362a;
+    --green-dark: #09281e;
+    --white: #fafbf5;
+    --sage: #e8efe5;
+    --line: #d8e2d5;
+    --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+}
+
+body, body::before {
+    --diamond-pattern:
+        repeating-linear-gradient(45deg, var(--pattern-ink) 0 1px, transparent 1px 36px),
+        repeating-linear-gradient(-45deg, var(--pattern-ink) 0 1px, transparent 1px 36px);
+}
+
+body {
+    --pattern-ink: #10362a12;
+    display: grid;
+    grid-template-columns: minmax(1rem, 1fr) minmax(0, 38rem) minmax(0, 24rem) minmax(1rem, 1fr);
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 3.5rem;
+    background: var(--diamond-pattern), var(--white);
+    color: var(--green-dark);
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body::before {
+    --pattern-ink: #fafbf506;
+    grid-area: 1 / 1 / 3 / -1;
+    border-bottom: 0.4rem solid #b3c5a7;
+    background:
+        var(--diamond-pattern),
+        radial-gradient(ellipse at 75% 25%, #24523d, transparent 40rem),
+        var(--green-dark);
+    content: "";
+}
+
+#mainLogoImage {
+    grid-area: 1 / 3 / 3 / 4;
+    place-self: center end;
+    width: min(100%, 17rem);
+    height: auto;
+    margin: 1.25rem clamp(0rem, 3vw, 2.5rem);
+    filter: drop-shadow(0 0.5rem 1rem #071b15a0);
+}
+
+body > h1,
+#informationRequestFormContainer h1 {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+body > h1 {
+    grid-area: 1 / 2 / 2 / 3;
+    align-self: end;
+    margin: clamp(2rem, 6vw, 5rem) 0 0;
+    padding-right: 0.2em;
+    color: var(--white);
+    font-size: clamp(2.7rem, 7.1vw, 6rem);
+    line-height: 0.85;
+    letter-spacing: -0.025em;
+}
+
+body > p {
+    grid-area: 2 / 2 / 3 / 3;
+    align-self: start;
+    margin: 1.1rem 0 clamp(2.1rem, 6vw, 4rem);
+    color: #e1ecdf;
+    font-size: clamp(1rem, 2vw, 1.16rem);
+}
+
+table,
+#informationRequestFormContainer { grid-column: 2 / 4; }
+
+table {
+    width: 100%;
+    margin-top: 2rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.15rem;
+    border-spacing: 0;
+    background: #fff;
+    table-layout: fixed;
+    text-align: left;
+}
+
+th, td { padding: 0.7rem clamp(0.3rem, 1.4vw, 1.15rem); }
+
+thead th {
+    background: var(--green);
+    color: var(--white);
+    font-size: 0.81rem;
+    font-weight: 750;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+}
+
+thead th:first-child { width: 44%; }
+thead th:not(:first-child), td { text-align: right; }
+tbody th, td { border-top: 1px solid var(--line); }
+tbody th { font-weight: 650; }
+
+td { font-variant-numeric: tabular-nums; }
+td:nth-child(2) { color: #24523d; font-weight: 700; }
+
+tbody tr:nth-child(even) { background: #f1f5ee; }
+
+#informationRequestFormContainer {
+    margin-top: 1.6rem;
+    padding: clamp(1rem, 4vw, 1.7rem);
+    border: 1px solid var(--line);
+    border-left: 0.3rem solid var(--green);
+    border-radius: 0.1rem;
+    background: var(--sage);
+}
+
+#informationRequestFormContainer h1 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.8rem, 5vw, 2.45rem);
+    line-height: 1;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.4rem 1rem;
+}
+
+form br { display: none; }
+label { grid-row: 1; font-size: 0.9rem; font-weight: 700; }
+form input:nth-of-type(1) { grid-column: 1; }
+form input:nth-of-type(2) { grid-column: 2; }
+
+label[for="comment"], textarea { grid-column: 1 / -1; }
+label[for="comment"] { grid-row: auto; margin-top: 0.4rem; }
+textarea { resize: vertical; }
+
+input, textarea {
+    min-width: 0;
+    border: 1px solid #788e79;
+    border-radius: 0.1rem;
+    padding: 0.65rem 0.75rem;
+    background: var(--white);
+    color: var(--green-dark);
+    font: inherit;
+}
+
+input[type="submit"] {
+    justify-self: start;
+    border-color: var(--green);
+    padding-inline: 1.3rem;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover { background: #24523d; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid #24523d; outline-offset: 3px; }
+
+@media (max-width: 40rem) {
+    body { grid-template-columns: 1rem minmax(0, 1fr) 1rem; text-align: center; }
+    body::before { grid-row: 1 / 4; }
+    #mainLogoImage { grid-area: 1 / 2 / 2 / 3; place-self: center; width: 8rem; margin: 1.5rem 0 0.7rem; }
+    body > h1 {
+        grid-row: 2;
+        justify-self: center;
+        margin: 0;
+        padding: 0;
+        font-size: clamp(2.65rem, 12.8vw, 3.4rem);
+    }
+    body > p { grid-row: 3; margin: 0.85rem 0 1.75rem; }
+    table, #informationRequestFormContainer { grid-column: 2; }
+    thead th { font-size: 0.7rem; letter-spacing: 0.025em; }
+    thead th:first-child { width: 36%; }
+    thead th:nth-child(2) { width: 3.15rem; }
+    thead th:not(:first-child), td { padding-inline: 0.18rem; }
+    thead th:last-child, td:last-child { padding-right: 0.4rem; }
+    tbody th, td { font-size: 0.8rem; }
+    tbody th { overflow-wrap: anywhere; }
+    #informationRequestFormContainer { text-align: left; }
+    form { grid-template-columns: 1fr; }
+    form label { grid-row: auto; }
+    form input:nth-of-type(n) { grid-column: auto; }
+    input:not([type="submit"]) { margin-bottom: 0.45rem; }
+}
